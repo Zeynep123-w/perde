@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Yüzlerce film ve dizi arasından sıradaki favorini keşfet.">
+  <title>Perde — Film ve Dizi Keşfet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Perde ana sayfa"><span class="brand-mark"><span></span><span></span><span></span></span><span>perde<span class="brand-accent">.</span></span></a>
+    <nav class="main-nav" aria-label="Ana menü">
+      <a class="nav-link active" href="#kesfet">Keşfet</a>
+      <a class="nav-link" href="#katalog">Katalog</a>
+      <button class="nav-link nav-favorites" id="favoritesNav" type="button">♡ Favoriler <span id="favoriteCount" class="nav-count">0</span></button>
+      <button class="nav-link" id="watchedNav" type="button">✓ İzlediklerim <span id="watchedCount" class="nav-count">0</span></button>
+      <button class="nav-link" id="watchingNav" type="button">▶ Devam ettiklerim <span id="watchingCount" class="nav-count">0</span></button>
+    </nav>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Menüyü aç" aria-expanded="false" type="button"><span></span><span></span></button>
+  </header>
+  <main>
+    <section class="hero" id="kesfet">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> BİR SONRAKİ HİKÂYEN BURADA</div>
+        <h1>İzleyecek bir şey<br>bulmak artık <span>kolay.</span></h1>
+        <p class="hero-description">Yüzlerce film ve dizi arasından ruh haline uygun olanı keşfet. Yerli ya da yabancı, favorini bul ve izleme listeni oluştur.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#katalog">Kataloğu keşfet <span aria-hidden="true">↗</span></a>
+          <button class="button button-glass" id="randomHero" type="button"><span aria-hidden="true">✦</span> Bana bir şey öner</button>
+        </div>
+        <div class="hero-meta"><div class="avatar-stack"><span>🎬</span><span>📺</span><span>⭐</span></div><span id="heroCount">500+ film ve dizi</span><i></i><span>Yeni favorin seni bekliyor</span></div>
+      </div>
+      <div class="hero-art" aria-label="Sinema temalı illüstrasyon">
+        <div class="art-glow"></div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-ticket"><span class="ticket-small">YOUR NEXT MARATHON</span><span class="ticket-icon">▶</span><span class="ticket-title">PRESS<br>PLAY<br>AGAIN</span><span class="ticket-bottom">FILM · SERIES · STORIES</span></div>
+        <div class="floating-chip chip-rating">★ <b>9.0</b> <span>top rated</span></div>
+        <div class="floating-chip chip-popcorn">🍿 <span>İzleme modu açık</span></div>
+        <div class="art-spark spark-one">✦</div><div class="art-spark spark-two">✧</div>
+      </div>
+    </section>
+    <section class="quick-stats" aria-label="Site özellikleri">
+      <div><span class="stat-icon">▣</span><span><b>Geniş katalog</b><small>Film ve diziler</small></span></div>
+      <div><span class="stat-icon">⌕</span><span><b>Kolay keşif</b><small>Tür ve ülke filtreleri</small></span></div>
+      <div><span class="stat-icon">♡</span><span><b>Sana özel</b><small>Favori koleksiyonun</small></span></div>
+    </section>
+    <section class="catalog-section" id="katalog">
+      <div class="section-heading">
+        <div><div class="eyebrow section-eyebrow">KENDİ İZLEME LİSTENİ OLUŞTUR</div><h2>Ne izlemek istersin?</h2><p>Film, dizi, yerli veya yabancı — seçimin sende.</p></div>
+        <button class="text-button" id="randomTop" type="button">Rastgele öner <span>↗</span></button>
+      </div>
+      <div class="toolbar">
+        <div class="search-pair">
+          <label class="search-box" for="searchInput"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Film veya dizi adı ara..." autocomplete="off"><kbd>Ctrl K</kbd></label>
+          <label class="search-box topic-search-box" for="topicSearchInput"><span class="topic-search-icon">✦</span><input id="topicSearchInput" type="search" placeholder="Konuya göre öner: vampir, kurt adam..." autocomplete="off"></label>
+        </div>
+        <label class="exclude-watched"><input id="excludeWatched" type="checkbox" checked><span>İzlediklerimi önerme</span></label>
+        <div class="smart-hint" id="smartHint">İki ayrı arama: başlık ara veya konu yazarak öneri bul.</div>
+        <div class="filter-row">
+          <div class="filter-group" aria-label="İçerik türü">
+            <button class="filter-tab active" data-type="Tümü" type="button">Hepsi</button>
+            <button class="filter-tab" data-type="Film" type="button">🎬 Filmler</button>
+            <button class="filter-tab" data-type="Dizi" type="button">📺 Diziler</button>
+          </div>
+          <div class="filter-group" aria-label="Ülke">
+            <button class="origin-tab active" data-origin="Tümü" type="button">Tüm ülkeler</button>
+            <button class="origin-tab" data-origin="Yerli" type="button">🇹🇷 Yerli</button>
+            <button class="origin-tab" data-origin="Yabancı" type="button">🌍 Yabancı</button>
+          </div>
+        </div>
+        <div class="category-list" id="categoryList" aria-label="Tür kategorileri">
+          <button class="category-pill active" data-category="Tümü" type="button">Tüm türler</button>
+          <button class="category-pill" data-category="Aksiyon" type="button">Aksiyon</button>
+          <button class="category-pill" data-category="Komedi" type="button">Komedi</button>
+          <button class="category-pill" data-category="Dram" type="button">Dram</button>
+          <button class="category-pill" data-category="Bilim Kurgu" type="button">Bilim kurgu</button>
+          <button class="category-pill" data-category="Romantik" type="button">Romantik</button>
+          <button class="category-pill" data-category="Gerilim" type="button">Gerilim</button>
+          <button class="category-pill" data-category="Animasyon" type="button">Animasyon</button>
+          <button class="category-pill" data-category="Favorilerim" type="button">♡ Favorilerim</button>
+          <button class="category-pill" data-category="İzlendi" type="button">✓ İzlediklerim</button>
+          <button class="category-pill" data-category="İzlemeye başladım" type="button">▶ Başladıklarım</button>
+        </div>
+      </div>
+      <div class="results-bar"><span id="resultsLabel">Öne çıkanlar</span><span class="results-count" id="resultsCount">200+ içerik</span></div>
+      <div class="movie-grid" id="movieGrid" aria-live="polite"></div>
+      <div class="empty-state hidden" id="emptyState"><div class="empty-icon">⌕</div><h3>Burada henüz bir şey yok</h3><p>Aramanı veya filtrelerini değiştirmeyi dene.</p><button class="button button-primary" id="resetFilters" type="button">Tüm içerikleri göster</button></div>
+      <div class="load-more-wrap"><button class="button button-glass" id="loadMore" type="button">Daha fazla göster <span>↓</span></button></div>
+    </section>
+    <section class="callout">
+      <div class="callout-icon">✦</div><div><span class="eyebrow">KARAR VEREMİYOR MUSUN?</span><h2>Seçimi Perde'ye bırak.</h2><p>Bir tuşa bas, bu akşamın film veya dizi önerisini sürpriz olarak keşfet.</p></div>
+      <button class="button button-light" id="randomBottom" type="button">Sürprizim ne? <span>↗</span></button><div class="callout-decoration">✳</div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="#"><span class="brand-mark"><span></span><span></span><span></span></span><span>perde<span class="brand-accent">.</span></span></a><p>Bir hikâye seç. Dünyanı değiştir. <span>© <span id="year"></span> Perde</span></p><a href="#kesfet">Başa dön ↑</a></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="movie-dialog" id="movieDialog"><button class="dialog-close" id="dialogClose" aria-label="Pencereyi kapat" type="button">×</button><div class="dialog-content" id="dialogContent"></div></dialog>
+</body>
+</html>
